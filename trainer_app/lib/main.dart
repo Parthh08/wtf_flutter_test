@@ -15,7 +15,7 @@ void main() async {
   await Hive.openBox('cache');
   runApp(
     const ProviderScope(
-      child: MaterialApp(home: TrainerApp()),
+      child: MaterialApp(debugShowCheckedModeBanner: false, home: TrainerApp()),
     ),
   );
 }
@@ -40,6 +40,7 @@ class _TrainerAppState extends ConsumerState<TrainerApp> {
 
     return DevPanel(
       child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
         title: 'Trainer App',
         theme: ThemeData(
           primaryColor: const Color(0xFFE50914),

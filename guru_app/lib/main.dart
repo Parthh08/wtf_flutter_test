@@ -8,14 +8,12 @@ import 'router.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await Hive.initFlutter();
   await Hive.openBox('cache');
   runApp(
     const ProviderScope(
-      child: MaterialApp(home: GuruApp()),
+      child: MaterialApp(debugShowCheckedModeBanner: false, home: GuruApp()),
     ),
   );
 }
@@ -41,6 +39,7 @@ class _GuruAppState extends ConsumerState<GuruApp> {
 
     return DevPanel(
       child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
         title: 'Guru App',
         theme: ThemeData(
           primaryColor: const Color(0xFF1769E0),
