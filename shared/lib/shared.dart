@@ -8,6 +8,7 @@ export 'services/websocket_service.dart';
 export 'services/auth_service.dart';
 export 'services/chat_service.dart';
 export 'services/call_service.dart';
+export 'services/session_service.dart';
 export 'services/hms_service.dart';
 export 'services/hive_service.dart';
 

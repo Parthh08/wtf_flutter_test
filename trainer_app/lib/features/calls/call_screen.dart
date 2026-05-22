@@ -38,15 +38,14 @@ class _CallScreenState extends ConsumerState<CallScreen> implements HMSUpdateLis
   void _endCall() {
     ref.read(hmsServiceProvider).leaveRoom();
     
-    // Auto write SessionLog
-    final ws = ref.read(webSocketServiceProvider);
-    ws.send('save_session_log', SessionLog(
+    // Auto write SessionLog to Firestore
+    ref.read(sessionServiceProvider).saveSessionLog(SessionLog(
       memberId: 'u_dk',
       trainerId: 'u_aarav',
       startedAt: DateTime.now().subtract(const Duration(minutes: 30)),
       endedAt: DateTime.now(),
       durationSec: 1800,
-    ).toJson());
+    ));
     
     Navigator.of(context).pop();
   }
@@ -110,7 +109,7 @@ class _CallScreenState extends ConsumerState<CallScreen> implements HMSUpdateLis
   @override void onPeerUpdate({required HMSPeer peer, required HMSPeerUpdate update}) {}
   @override void onRoomUpdate({required HMSRoom room, required HMSRoomUpdate update}) {}
   @override void onTrackUpdate({required HMSTrack track, required HMSTrackUpdate trackUpdate, required HMSPeer peer}) {}
-  @override void onError({required HMSException error}) {}
+  // Removed duplicate `onError` override — `onHMSError` is implemented above.
   @override void onUpdateSpeakers({required List<HMSSpeaker> updateSpeakers}) {}
   @override void onReconnecting() {}
   @override void onReconnected() {}

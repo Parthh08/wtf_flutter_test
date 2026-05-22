@@ -18,6 +18,8 @@ dependencies:
   google_fonts: ^6.1.0
   hmssdk_flutter: ^1.10.4
   http: ^1.2.0
+  firebase_core: ^2.27.0
+  cloud_firestore: ^4.15.8
 
 dev_dependencies:
   flutter_test:

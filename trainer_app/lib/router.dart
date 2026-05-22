@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared/shared.dart';
@@ -8,6 +7,7 @@ import 'features/home/home_screen.dart';
 import 'features/chat/chat_screen.dart';
 import 'features/calls/requests_screen.dart';
 import 'features/calls/call_screen.dart';
+import 'features/sessions/sessions_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final authState = ref.watch(authStateProvider);
@@ -46,6 +46,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           final roomId = state.extra as String?;
           return CallScreen(roomId: roomId ?? '');
         },
+      ),
+      GoRoute(
+        path: '/sessions',
+        builder: (context, state) => const SessionsScreen(),
       ),
     ],
   );

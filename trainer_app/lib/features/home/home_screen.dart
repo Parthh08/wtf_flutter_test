@@ -31,7 +31,7 @@ class HomeScreen extends ConsumerWidget {
           _buildTile(context, 'Members', Icons.people, () {}),
           _buildTile(context, 'Chats', Icons.chat, () => context.push('/chat/u_dk')), // Hardcoded to DK for demo
           _buildTile(context, 'Requests', Icons.pending_actions, () => context.push('/requests')),
-          _buildTile(context, 'Sessions', Icons.history, () {}),
+          _buildTile(context, 'Sessions', Icons.history, () => context.push('/sessions')),
         ],
       ),
     );

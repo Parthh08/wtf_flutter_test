@@ -41,7 +41,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
       note: _noteController.text,
     );
 
-    ref.read(callRequestsProvider.notifier).createRequest(req);
+    ref.read(callServiceProvider).createRequest(req);
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Call requested. Waiting for trainer approval.')),
     );
