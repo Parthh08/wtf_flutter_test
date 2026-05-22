@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "363220992658",
+    "project_id": "wtf-guru-app",
+    "storage_bucket": "wtf-guru-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:363220992658:android:4bd36de3fc1020bc8e5c4b",
+        "android_client_info": {
+          "package_name": "com.wtftest.guru_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDAngoJ6uadxUjExv1mVvZq9V09TN0sk5c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

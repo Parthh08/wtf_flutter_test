@@ -15,7 +15,7 @@ class WebSocketService {
   Stream<Map<String, dynamic>> get messages => _messageController.stream;
 
   void connect() {
-    final String host = Platform.isAndroid ? '10.0.2.2' : 'localhost';
+    final String host = Platform.isAndroid ? '172.31.2.19' : 'localhost';
     final String wsUrl = 'ws://$host:3000';
     
     try {

@@ -100,7 +100,7 @@ class _CallScreenState extends ConsumerState<CallScreen> implements HMSUpdateLis
   @override void onPeerUpdate({required HMSPeer peer, required HMSPeerUpdate update}) {}
   @override void onRoomUpdate({required HMSRoom room, required HMSRoomUpdate update}) {}
   @override void onTrackUpdate({required HMSTrack track, required HMSTrackUpdate trackUpdate, required HMSPeer peer}) {}
-  @override void onError({required HMSException error}) {}
+  void onError({required HMSException error}) {}
   @override void onUpdateSpeakers({required List<HMSSpeaker> updateSpeakers}) {}
   @override void onReconnecting() {}
   @override void onReconnected() {}

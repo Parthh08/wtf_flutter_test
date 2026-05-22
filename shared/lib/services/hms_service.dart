@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hmssdk_flutter/hmssdk_flutter.dart';
 import 'package:http/http.dart' as http;
-import '../models/models.dart';
 import 'auth_service.dart';
 
 final hmsServiceProvider = Provider((ref) => HmsService(ref));
@@ -39,7 +39,9 @@ class HmsService implements HMSUpdateListener, HMSActionResultListener {
         return data['token'];
       }
     } catch (e) {
-      print('Error fetching HMS token: $e');
+      if (kDebugMode) {
+        print('Error fetching HMS token: $e');
+      }
     }
     return null;
   }
@@ -75,7 +77,9 @@ class HmsService implements HMSUpdateListener, HMSActionResultListener {
   // HMSUpdateListener implementation
   @override
   void onJoin({required HMSRoom room}) {
-    print('Joined Room: ${room.id}');
+    if (kDebugMode) {
+      print('Joined Room: ${room.id}');
+    }
   }
 
   @override
@@ -86,9 +90,10 @@ class HmsService implements HMSUpdateListener, HMSActionResultListener {
   void onRoomUpdate({required HMSRoom room, required HMSRoomUpdate update}) {}
   @override
   void onTrackUpdate({required HMSTrack track, required HMSTrackUpdate trackUpdate, required HMSPeer peer}) {}
-  @override
   void onError({required HMSException error}) {
-    print('HMS Error: ${error.message}');
+    if (kDebugMode) {
+      print('HMS Error: ${error.message}');
+    }
   }
   @override
   void onUpdateSpeakers({required List<HMSSpeaker> updateSpeakers}) {}

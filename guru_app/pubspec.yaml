@@ -39,6 +39,8 @@ dependencies:
   go_router: ^17.0.0
   flutter_riverpod: 2.6.1
   google_fonts: ^6.3.2
+  firebase_core: ^4.9.0
+  hmssdk_flutter: ^1.11.1
 
 dev_dependencies:
   flutter_test:
